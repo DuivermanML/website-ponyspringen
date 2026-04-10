@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pony Springen</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --surface: #ffffff;
+      --primary: #7a4e2d;
+      --secondary: #c68a52;
+      --text: #2f2a26;
+      --muted: #6e655d;
+      --accent: #e9d6c3;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #f9f6f1 0%, #f0e5d8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, rgba(122,78,45,0.95), rgba(198,138,82,0.92));
+      color: white;
+      padding: 64px 20px 48px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 14px;
+      font-size: 2.8rem;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      opacity: 0.96;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #eadfce;
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 14px 20px;
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 36px auto;
+      padding: 0 20px 40px;
+    }
+
+    .hero-card, section {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      margin-bottom: 26px;
+    }
+
+    .hero-card {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .illustration {
+      min-height: 280px;
+      border-radius: 16px;
+      background:
+        linear-gradient(180deg, #b7e3ff 0%, #d6efff 47%, #9dd27f 47%, #72b05b 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: #ffd45a;
+      border-radius: 50%;
+      top: 25px;
+      right: 30px;
+      box-shadow: 0 0 0 10px rgba(255,212,90,0.15);
+    }
+
+    .jump {
+      position: absolute;
+      left: 50%;
+      bottom: 70px;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 14px;
+      background: repeating-linear-gradient(
+        90deg,
+        white 0 24px,
+        #c94d3f 24px 48px
+      );
+      border-radius: 12px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+    }
+
+    .jump::before,
+    .jump::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 90px;
+      background: #8d5d39;
+      bottom: -38px;
+      border-radius: 8px;
+    }
+
+    .jump::before { left: 8px; }
+    .jump::after { right: 8px; }
+
+    .pony {
+      position: absolute;
+      left: 46%;
+      bottom: 105px;
+      width: 130px;
+      height: 58px;
+      background: #7a4e2d;
+      border-radius: 40px 38px 26px 22px;
+      transform: rotate(-8deg);
+    }
+
+    .pony::before {
+      content: "";
+      position: absolute;
+      right: -18px;
+      top: 4px;
+      width: 42px;
+      height: 32px;
+      background: #7a4e2d;
+      border-radius: 50% 50% 45% 35%;
+      transform: rotate(10deg);
+    }
+
+    .pony::after {
+      content: "";
+      position: absolute;
+      left: -10px;
+      top: 12px;
+      width: 24px;
+      height: 8px;
+      background: #4a2d1b;
+      border-radius: 10px;
+      transform: rotate(28deg);
+    }
+
+    .rider {
+      position: absolute;
+      left: calc(46% + 78px);
+      bottom: 150px;
+      width: 18px;
+      height: 42px;
+      background: #2e4f84;
+      border-radius: 8px;
+      transform: rotate(16deg);
+    }
+
+    .rider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: #f2c49e;
+      border-radius: 50%;
+      top: -16px;
+      left: -2px;
+      box-shadow: 0 -8px 0 0 #1b1b1b;
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 1.8rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #fcfaf7;
+      border: 1px solid #efe2d2;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    .tip {
+      background: var(--accent);
+      border-left: 6px solid var(--secondary);
+      padding: 16px;
+      border-radius: 12px;
+      color: #4a3a2e;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 22px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+
+      header h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pony Springen</h1>
+    <p>
+      Pony springen is een populaire tak van de paardensport waarbij pony en ruiter samen een parcours met hindernissen afleggen.
+      Het vraagt techniek, vertrouwen, ritme en goede samenwerking.
+    </p>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#wat-is-het">Wat is het?</a></li>
+      <li><a href="#vaardigheden">Vaardigheden</a></li>
+      <li><a href="#veiligheid">Veiligheid</a></li>
+      <li><a href="#training">Training</a></li>
+      <li><a href="#wedstrijd">Wedstrijden</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="hero-card">
+      <div>
+        <h2>Waarom is pony springen zo leuk?</h2>
+        <p>
+          Pony springen combineert snelheid, controle en plezier. Een goede springcombinatie tussen ruiter en pony ontstaat door veel oefening,
+          duidelijke hulpen en wederzijds vertrouwen. Het is niet alleen spectaculair om te zien, maar ook leerzaam voor balans, timing en doorzettingsvermogen.
+        </p>
+        <div class="tip">
+          <strong>Wist je dat?</strong> Bij springwedstrijden draait het niet alleen om snel zijn, maar ook om foutloos rijden en netjes een parcours afwerken.
+        </div>
+      </div>
+      <div class="illustration" aria-label="Illustratie van een pony die over een hindernis springt">
+        <div class="sun"></div>
+        <div class="jump"></div>
+        <div class="pony"></div>
+        <div class="rider"></div>
+      </div>
+    </div>
+
+    <section id="wat-is-het">
+      <h2>Wat is pony springen?</h2>
+      <p>
+        Bij pony springen rijdt een ruiter met een pony over een parcours met verschillende hindernissen, zoals stijlsprongen en oxers.
+        Het doel is om het parcours binnen de toegestane tijd af te leggen met zo min mogelijk fouten. Een balk eraf, een weigering of te langzaam rijden
+        kan strafpunten opleveren.
+      </p>
+    </section>
+
+    <section id="vaardigheden">
+      <h2>Belangrijke vaardigheden</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Balans</h3>
+          <p>De ruiter moet stevig en soepel in het zadel zitten, vooral in de aanloop en landing na een sprong.</p>
+        </div>
+        <div class="card">
+          <h3>Ritme</h3>
+          <p>Een gelijkmatig tempo helpt de pony om de afstand naar de hindernis goed in te schatten.</p>
+        </div>
+        <div class="card">
+          <h3>Vertrouwen</h3>
+          <p>Pony en ruiter moeten elkaar vertrouwen. Duidelijke hulpen geven de pony zekerheid tijdens het springen.</p>
+        </div>
+        <div class="card">
+          <h3>Techniek</h3>
+          <p>Goed sturen, de juiste lijn rijden en op tijd voorbereiden zijn essentieel voor een foutloos parcours.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="veiligheid">
+      <h2>Veiligheid voorop</h2>
+      <ul>
+        <li>Draag altijd een goedgekeurde cap.</li>
+        <li>Gebruik passende rijlaarzen of jodhpurs met chaps.</li>
+        <li>Controleer zadel, hoofdstel en singel voor elke training.</li>
+        <li>Warm pony en ruiter goed op voordat je gaat springen.</li>
+        <li>Spring onder begeleiding van een instructeur, zeker als je nog leert.</li>
+      </ul>
+    </section>
+
+    <section id="training">
+      <h2>Hoe train je voor pony springen?</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Dressuur als basis</h3>
+          <p>Een pony die goed luistert naar been-, zit- en teugelhulpen springt meestal beter en rustiger.</p>
+        </div>
+        <div class="card">
+          <h3>Cavaletti en balkjes</h3>
+          <p>Oefeningen met balken helpen bij ritme, coördinatie en het verbeteren van de galopsprong.</p>
+        </div>
+        <div class="card">
+          <h3>Kleine sprongen</h3>
+          <p>Begin laag en bouw rustig op. Techniek is belangrijker dan hoogte.</p>
+        </div>
+        <div class="card">
+          <h3>Parcours oefenen</h3>
+          <p>Door verschillende lijnen en bochten te rijden leert de ruiter vooruitdenken en netjes sturen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="wedstrijd">
+      <h2>Wedstrijden en regels</h2>
+      <p>
+        Tijdens een springwedstrijd rijdt iedere combinatie een vastgesteld parcours. De jurering kijkt naar strafpunten en tijd.
+        Bij gelijke stand kan er een barrage worden gereden: een korter en sneller parcours om de winnaar te bepalen.
+      </p>
+      <p>
+        Pony's worden in wedstrijden vaak ingedeeld op maatcategorie, zodat de competitie eerlijk blijft.
+      </p>
+    </section>
+
+    <section>
+      <h2>Waarom is het goed voor jonge ruiters?</h2>
+      <p>
+        Pony springen helpt jonge ruiters om verantwoordelijkheid, concentratie en sportiviteit te ontwikkelen. Ze leren goed samenwerken met hun pony,
+        omgaan met spanning en stap voor stap doelen bereiken.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    Gemaakt als informatieve voorbeeldwebsite over pony springen.
+  </footer>
+</body>
+</html>
